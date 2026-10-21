@@ -28,6 +28,7 @@ const NAV: AdminNavItem[] = [
   { section: 'Opérations', to: '/admin/finance', label: 'Finance', icon: Landmark, permissions: ['reports.view', 'payouts.view'], tab: true },
   { section: 'Opérations', to: '/admin/paiements', label: 'Paiements', icon: CreditCard, permissions: ['payments.view'] },
   { section: 'Gestion', to: '/admin/membres', label: 'Membres', icon: Users, permissions: ['members.view'], tab: true },
+  { section: 'Gestion', to: '/admin/identites', label: 'Identités', icon: ShieldCheck, permissions: ['identity_verifications.view'] },
   { section: 'Gestion', to: '/admin/packs', label: 'Packs, quotas & cashback', icon: Package, permissions: ['packs.view'] },
   { section: 'Gestion', to: '/admin/equipe', label: 'Équipe & rôles', icon: UserCog, permissions: ['staff.view', 'roles.view'] },
   { section: 'Système', to: '/admin/configuration', label: 'Configuration', icon: Settings, permissions: ['settings.view'] },

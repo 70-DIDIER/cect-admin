@@ -18,6 +18,7 @@ const PacksPage = lazy(() => import('@/pages/admin/PacksPage'))
 const PaiementsPage = lazy(() => import('@/pages/admin/PaiementsPage'))
 const EquipePage = lazy(() => import('@/pages/admin/EquipePage'))
 const JournalPage = lazy(() => import('@/pages/admin/JournalPage'))
+const IdentitesPage = lazy(() => import('@/pages/admin/IdentitesPage'))
 
 const IS_SUPERADMIN_HOST = window.location.hostname.toLowerCase().startsWith('superadmin.')
 const SUPERADMIN_PATH_MODE = import.meta.env.VITE_SUPERADMIN_PATH_MODE === 'true'
@@ -52,6 +53,7 @@ const router = createBrowserRouter([
       { path: 'finance', element: <S><FinancePage /></S> },
       { path: 'paiements', element: <S><PaiementsPage /></S> },
       { path: 'membres', element: <S><MembresPage /></S> },
+      { path: 'identites', element: <S><IdentitesPage /></S> },
       { path: 'packs', element: <S><PacksPage /></S> },
       { path: 'cashback', element: <Navigate to="/admin/packs?family=CONSOMMATEUR" replace /> },
       { path: 'pays', element: <Navigate to="/admin/configuration?group=payment" replace /> },
