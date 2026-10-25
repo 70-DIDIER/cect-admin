@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { CircleCheck, CreditCard, Download, Landmark, LayoutDashboard, Package, ScrollText, Settings, Users, UserCog, ShieldCheck } from 'lucide-react'
+import { CircleCheck, CreditCard, Download, Globe2, Landmark, LayoutDashboard, Package, ScrollText, Settings, Users, UserCog, ShieldCheck } from 'lucide-react'
 import { useAuth } from '@/app/AuthContext'
 import { isSuperadminClientMode } from '@/lib/api'
 import { fetchAdminDashboard } from '@/data/adminDashboard'
@@ -13,6 +13,7 @@ const ROLE_LABELS: Record<UserRole, string> = {
   administrateur: 'Administrateur',
   superadmin: 'Super-administrateur',
   comptabilite: 'Comptabilité',
+  validateur: 'Validateur KYC',
   utilisateur: 'Membre',
 }
 
@@ -24,12 +25,14 @@ interface AdminNavItem extends NavItem {
 const NAV: AdminNavItem[] = [
   { section: 'Pilotage', to: '/admin', label: 'Tableau de bord', icon: LayoutDashboard, end: true, permissions: [], tab: true, tabLabel: 'Accueil' },
   { section: 'Pilotage', to: '/admin/gouvernance', label: 'Gouvernance SuperAdmin', icon: ShieldCheck, permissions: ['settings.update_critical'] },
+  { section: 'Opérations', to: '/admin/kyc', label: 'Contrôles KYC', icon: ShieldCheck, permissions: ['kyc.review'], tab: true },
   { section: 'Opérations', to: '/admin/validations', label: 'Validations', icon: CircleCheck, permissions: ['payments.validate_manual', 'yem_validations.view'], tab: true },
   { section: 'Opérations', to: '/admin/finance', label: 'Finance', icon: Landmark, permissions: ['reports.view', 'payouts.view'], tab: true },
   { section: 'Opérations', to: '/admin/paiements', label: 'Paiements', icon: CreditCard, permissions: ['payments.view'] },
   { section: 'Gestion', to: '/admin/membres', label: 'Membres', icon: Users, permissions: ['members.view'], tab: true },
   { section: 'Gestion', to: '/admin/identites', label: 'Identités', icon: ShieldCheck, permissions: ['identity_verifications.view'] },
   { section: 'Gestion', to: '/admin/packs', label: 'Packs, quotas & cashback', icon: Package, permissions: ['packs.view'] },
+  { section: 'Gestion', to: '/admin/pays', label: 'Pays de réception', icon: Globe2, permissions: ['settings.view'] },
   { section: 'Gestion', to: '/admin/equipe', label: 'Équipe & rôles', icon: UserCog, permissions: ['staff.view', 'roles.view'] },
   { section: 'Système', to: '/admin/configuration', label: 'Configuration', icon: Settings, permissions: ['settings.view'] },
   { section: 'Système', to: '/admin/securite', label: 'Sécurité SuperAdmin', icon: Settings, permissions: ['settings.update_critical'] },
@@ -53,7 +56,7 @@ export function AdminLayout() {
 
   const sections = useMemo<NavSection[]>(() => {
     if (!role) return []
-    const visible = NAV.filter((item) => (!['/admin/securite', '/admin/gouvernance'].includes(item.to) || role === 'superadmin') && (item.permissions.length === 0 || item.permissions.some(can)))
+    const visible = NAV.filter((item) => (role !== 'validateur' || item.to === '/admin/kyc') && (!['/admin/securite', '/admin/gouvernance'].includes(item.to) || role === 'superadmin') && (item.permissions.length === 0 || item.permissions.some(can)))
     const titles = [...new Set(visible.map((item) => item.section))]
     return titles.map((title) => ({
       title,
