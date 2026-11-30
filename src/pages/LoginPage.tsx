@@ -6,6 +6,7 @@ import { homeFor, useAuth, type OtpChallenge } from '@/app/AuthContext'
 import { CodeForm } from '@/features/auth/CodeForm'
 import { authErrorMessage } from '@/features/auth/errors'
 import { ApiError } from '@/lib/api'
+import { isAdminRole } from '@/lib/roles'
 
 const INPUT =
   'w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]'
@@ -20,7 +21,7 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null)
   const [challenge, setChallenge] = useState<OtpChallenge | null>(null)
 
-  if (user && !challenge) return <Navigate to={homeFor(user)} replace />
+  if (user && isAdminRole(user.role) && !challenge) return <Navigate to={homeFor(user)} replace />
 
   async function submit(event: FormEvent) {
     event.preventDefault()

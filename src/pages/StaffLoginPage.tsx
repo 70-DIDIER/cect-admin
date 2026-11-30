@@ -5,6 +5,7 @@ import { KeyRound, LockKeyhole, Mail, ShieldCheck } from 'lucide-react'
 import { useAuth } from '@/app/AuthContext'
 import { post } from '@/lib/api'
 import { authErrorMessage } from '@/features/auth/errors'
+import { isAdminRole } from '@/lib/roles'
 
 const INPUT = 'w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[var(--color-primary)]'
 
@@ -17,7 +18,7 @@ export default function StaffLoginPage() {
   const [challenge, setChallenge] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  if (user && !challenge) return <Navigate to="/admin" replace />
+  if (user && isAdminRole(user.role) && !challenge) return <Navigate to="/admin" replace />
 
   async function start(event: FormEvent) {
     event.preventDefault()
